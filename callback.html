@@ -35,8 +35,8 @@
       cmdBox.textContent = err + ': ' + (params.get('error_description') || '');
     } else if (code) {
       title.textContent = 'Kode Otorisasi TikTok Diterima!';
-      const safeCode = code.replace(/"/g, '');
-      cmdBox.textContent = `cd ~/elora-content-factory/orchestrator && PYTHONPATH=. ~/.local/bin/uv run python -m main tiktok-auth --code "${safeCode}"`;
+      const safeCode = code.replace(/'/g, '');
+      cmdBox.textContent = `cd ~/elora-content-factory/orchestrator && PYTHONPATH=. ~/.local/bin/uv run python -m main tiktok-auth --code '${safeCode}'`;
       copyBtn.style.display = 'inline-block';
     } else {
       title.textContent = 'Endpoint Callback Aktif';
