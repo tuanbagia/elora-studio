@@ -34,9 +34,11 @@
       title.textContent = 'Otorisasi Dibatalkan / Error';
       cmdBox.textContent = err + ': ' + (params.get('error_description') || '');
     } else if (code) {
-      title.textContent = 'Kode Otorisasi TikTok Diterima!';
-      const safeCode = code.replace(/'/g, '');
-      cmdBox.textContent = `cd ~/elora-content-factory/orchestrator && PYTHONPATH=. ~/.local/bin/uv run python -m main tiktok-auth --code '${safeCode}'`;
+      const safeCode = code.replace(/'/g, '').replace(/#_$/, '');
+      const isIg = params.get('state') === 'instagram';
+      const subcmd = isIg ? 'ig-auth' : 'tiktok-auth';
+      title.textContent = (isIg ? 'Kode Otorisasi Instagram' : 'Kode Otorisasi TikTok') + ' Diterima!';
+      cmdBox.textContent = `cd ~/elora-content-factory/orchestrator && PYTHONPATH=. ~/.local/bin/uv run python -m main ${subcmd} --code '${safeCode}'`;
       copyBtn.style.display = 'inline-block';
     } else {
       title.textContent = 'Endpoint Callback Aktif';
